@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ale Store - Miniaturas de Heróis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Paleta de Cores Azul e Dark */
+        body { 
+            background-color: #0b141d; 
+            color: #ffffff; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar { 
+            background-color: #050a0f !important; 
+            border-bottom: 3px solid #0056b3; 
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-title {
+            color: #00a2ff;
+            font-weight: 800;
+        }
+
+        /* Cards dos Produtos */
+        .card { 
+            background-color: #1c2630; 
+            color: white; 
+            border: 1px solid #2d3d4d; 
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+            border-color: #007bff;
+        }
+
+        .card-img-top { 
+            height: 320px; 
+            object-fit: cover; 
+            border-bottom: 1px solid #2d3d4d;
+        }
+
+        /* Preço e Botões */
+        .price-tag { 
+            color: #00d4ff; 
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .btn-blue { 
+            background-color: #0056b3; 
+            color: white; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            border: none;
+        }
+
+        .btn-blue:hover { 
+            background-color: #007bff; 
+            color: white;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #2d3d4d;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                ALE <span class="hero-title">STORE</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Colecionáveis em Destaque</h2>
+            <span class="badge bg-primary">Novidades</span>
+        </div>
+
+        <div class="row">
+            {% for produto in produtos %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if produto.imagem_url %}
+                        <img src="{{ produto.imagem_url }}" class="card-img-top" alt="{{ produto.nome }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/300x300?text=Sem+Foto" class="card-img-top" alt="Sem Imagem">
+                    {% endif %}
+                    
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title fw-bold">{{ produto.nome }}</h5>
+                        <p class="text-secondary small flex-grow-1">
+                            {{ produto.descricao|truncatechars:80 }}
+                        </p>
+                        <div class="price-tag mb-3">R$ {{ produto.preco }}</div>
+                        <button class="btn btn-blue w-100">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="fs-4 text-muted">Ainda não temos heróis no estoque da Ale Store.</p>
+                <a href="/admin" class="btn btn-outline-primary">Cadastrar Primeiro Produto</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Ale Store - O Universo dos Heróis em suas mãos.
+    </footer>
+
+</body>
+</html>
